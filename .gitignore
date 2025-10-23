@@ -1,0 +1,33 @@
+# Monorepo
+node_modules/
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# Envs & secrets
+.env
+.env.*
+*.env
+*.local
+
+# Backend
+backend/node_modules/
+backend/.env
+backend/cookies.txt
+
+# Frontend
+frontend/node_modules/
+frontend/.env
+frontend/dist/
+frontend/.vite/
+
+# Builds/coverage
+dist/
+build/
+coverage/
+
+# DB dumps / local files
+*.sqlite
+*.db
+dump.sql

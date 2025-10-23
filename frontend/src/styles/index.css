@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Light/Dark surface + typography using built-ins only */
+@layer base {
+  html { font-feature-settings: "cv02","cv03","cv04","cv11"; }
+  body {
+    @apply min-h-screen bg-gradient-to-b from-white to-slate-50 text-slate-900
+           dark:from-slate-900 dark:to-slate-950 dark:text-slate-100;
+  }
+  a { @apply text-indigo-500 hover:opacity-80; }
+  ::selection { @apply bg-indigo-500/20; }
+}
+
+/* Reusable primitives (no @apply of custom classes) */
+@layer components {
+  .card {
+    @apply rounded-2xl bg-white/80 backdrop-blur shadow border border-slate-200
+           dark:bg-slate-900/70 dark:border-slate-800;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm
+           font-medium border border-slate-200 bg-white shadow hover:bg-slate-50
+           active:scale-[0.99] dark:bg-slate-800 dark:border-slate-700 dark:hover:bg-slate-700;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-indigo-500 to-violet-500 text-white border-transparent hover:opacity-95;
+  }
+
+  /* Define the "input" look */
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm shadow
+           focus:outline-none focus:ring-2 focus:ring-indigo-500/40
+           dark:bg-slate-800 dark:border-slate-700;
+  }
+
+  /* DO NOT @apply the custom .input class here—repeat utilities instead */
+  .select, .textarea {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm shadow
+           focus:outline-none focus:ring-2 focus:ring-indigo-500/40
+           dark:bg-slate-800 dark:border-slate-700;
+  }
+
+  .muted { @apply text-slate-500 text-sm; }
+}
